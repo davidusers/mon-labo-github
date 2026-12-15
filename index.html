@@ -3,9 +3,363 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>David stephane Dzogang </title>
+  <title>David  stephane Dzogang— Portfolio & Site Personnel</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-hover: #182240;
+      --text: #eef2ff;
+      --muted: #9aa8cc;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101f;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.14);
+      color: #c7d2fe;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+      .hero {
+        padding-top: 56px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>David stephane Dzogang </h1>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">David.dev</a>
+      <nav class="nav-links">
+        <a href="#apropos">À propos</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Génie logiciel • IA • Cybersécurité</span>
+        <h1>Bonjour, je suis <span class="gradient-text">David</span>.</h1>
+        <p>
+          Développeur et analyste passionné par la création d'applications fiables,
+          l'intelligence artificielle appliquée et la sécurité des systèmes.
+        </p>
+        <div class="actions">
+          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+          <a href="https://github.com/davidusers" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <h2 class="section-title">À propos</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Développement & APIs</h3>
+            <p>
+              Conception d'applications web et de services backend structurés, maintenables et orientés qualité logicielle.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">C#</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Intelligence Artificielle</h3>
+            <p>
+              Développement de modèles prédictifs, suivi d'expériences et mise en production d'outils d'aide à la décision.
+            </p>
+            <div class="tags">
+              <span class="tag">MLflow</span>
+              <span class="tag">DagsHub</span>
+              <span class="tag">Pandas</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Cybersécurité & Ops</h3>
+            <p>
+              Administration système, bonnes pratiques de sécurité et automatisation d'environnements fiables.
+            </p>
+            <div class="tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Sécurité</span>
+              <span class="tag">CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <h2 class="section-title">Projets récents</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>API & Interface de Prédiction IA</h3>
+            <p>
+              Application web interactive connectée à une API REST pour tester des modèles suivis avec MLflow et DagsHub.
+            </p>
+            <div class="tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">HTML / JS</span>
+              <span class="tag">MLflow</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Déploiement & Qualité Logicielle</h3>
+            <p>
+              Gestion de dépôt GitHub, documentation Markdown, suivi de tâches via Issues et publication sur GitHub Pages.
+            </p>
+            <div class="tags">
+              <span class="tag">GitHub Pages</span>
+              <span class="tag">Markdown</span>
+              <span class="tag">Licence MIT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h3>Discutons d'un projet</h3>
+            <p>
+              Disponible pour échanger autour du développement logiciel, de l'IA ou de la cybersécurité.
+            </p>
+          </div>
+          <a href="mailto:contact@exemple.com" class="btn btn-primary">Me contacter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 David — Tous droits réservés.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
